@@ -1,39 +1,263 @@
-[gd_scene load_steps=7 format=3]
+[gd_scene load_steps=40 format=3]
 
 [ext_resource type="Script" path="res://scripts/presenter.gd" id="1_opener"]
+[ext_resource type="Script" path="res://scripts/hand_view.gd" id="2_hand"]
+[ext_resource type="Script" path="res://scripts/board_art.gd" id="3_board"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_dungeon/pillar_decorated.gltf" id="4_pillar"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_dungeon/banner_patternA_red.gltf" id="5_banner"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_board_game/flag_A_red.gltf" id="6_flag"]
+[ext_resource type="PackedScene" path="res://assets/kaykit_dungeon/rubble_large.gltf" id="7_rubble"]
+[ext_resource type="FontFile" path="res://assets/font_m5x7/m5x7.ttf" id="8_font"]
+[ext_resource type="AudioStream" path="res://assets/obsydianx_interface_sfx/confirm_style_1_001.ogg" id="9_ok"]
+[ext_resource type="AudioStream" path="res://assets/obsydianx_interface_sfx/error_style_1_001.ogg" id="10_no"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/Fireball.wav" id="11_fire"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/Impact.wav" id="12_hit"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/Explosion.wav" id="13_fall"]
+[ext_resource type="AudioStream" path="res://assets/pixelboy_ninja_adventure/fight_loop.ogg" id="14_music"]
 
+[sub_resource type="ProceduralSkyMaterial" id="S1"]
+sky_top_color = Color(0.2, 0.32, 0.62, 1)
+sky_horizon_color = Color(0.72, 0.6, 0.82, 1)
+ground_bottom_color = Color(0.137, 0.11, 0.216, 1)
+ground_horizon_color = Color(0.72, 0.6, 0.82, 1)
+sun_angle_max = 20.0
+[sub_resource type="Sky" id="S2"]
+sky_material = SubResource("S1")
 [sub_resource type="Environment" id="R1"]
-background_mode = 1
-ambient_light_source = 2
-ambient_light_energy = 0.55
+background_mode = 2
+sky = SubResource("S2")
+ambient_light_source = 3
 ambient_light_color = Color(0.62, 0.66, 0.72, 1)
+ambient_light_energy = 0.8
+tonemap_mode = 2
+glow_enabled = true
+glow_intensity = 0.4
+glow_bloom = 0.05
+fog_enabled = true
+fog_light_color = Color(0.55, 0.5, 0.72, 1)
+fog_density = 0.004
+fog_sky_affect = 0.3
 [sub_resource type="BoxMesh" id="R2"]
-size = Vector3(8, 0.1, 4)
+size = Vector3(8.8, 0.3, 8.8)
 [sub_resource type="BoxShape3D" id="R3"]
 size = Vector3(8, 0.1, 4)
-[sub_resource type="BoxMesh" id="R4"]
-size = Vector3(1, 3, 1)
 [sub_resource type="BoxMesh" id="R5"]
-size = Vector3(8, 0.05, 0.1)
+size = Vector3(8, 0.04, 0.08)
+[sub_resource type="StandardMaterial3D" id="M3"]
+albedo_color = Color(0.36, 0.24, 0.18, 1)
+roughness = 0.8
+[sub_resource type="StandardMaterial3D" id="M4"]
+shading_mode = 0
+albedo_color = Color(0.678, 0.255, 0.871, 1)
+[sub_resource type="StandardMaterial3D" id="M5"]
+albedo_color = Color(1, 0.84, 0.2, 1)
+emission_enabled = true
+emission = Color(0.5, 0.4, 0.05, 1)
+[sub_resource type="CylinderMesh" id="R6"]
+top_radius = 0.4
+bottom_radius = 0.4
+height = 0.08
+[sub_resource type="PlaneMesh" id="R7"]
+size = Vector2(80, 80)
+[sub_resource type="StandardMaterial3D" id="M6"]
+albedo_color = Color(0.3, 0.46, 0.28, 1)
+roughness = 1.0
+[sub_resource type="LabelSettings" id="L1"]
+font = ExtResource("8_font")
+font_size = 32
+outline_size = 6
+outline_color = Color(0.137, 0.11, 0.216, 1)
+[sub_resource type="LabelSettings" id="L2"]
+font = ExtResource("8_font")
+font_size = 16
+font_color = Color(0.85, 0.8, 0.92, 1)
+outline_size = 4
+outline_color = Color(0.137, 0.11, 0.216, 1)
+[sub_resource type="LabelSettings" id="L3"]
+font = ExtResource("8_font")
+font_size = 64
+outline_size = 10
+outline_color = Color(0.137, 0.11, 0.216, 1)
+[sub_resource type="StyleBoxFlat" id="B1"]
+bg_color = Color(0.137, 0.11, 0.216, 0.88)
+border_width_left = 6
+border_color = Color(0.678, 0.255, 0.871, 1)
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+[sub_resource type="StyleBoxFlat" id="B2"]
+bg_color = Color(0.08, 0.06, 0.13, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+[sub_resource type="StyleBoxFlat" id="B3"]
+bg_color = Color(0.678, 0.255, 0.871, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
+[sub_resource type="StyleBoxFlat" id="B4"]
+bg_color = Color(0.86, 0.3, 0.26, 1)
+corner_radius_top_left = 3
+corner_radius_top_right = 3
+corner_radius_bottom_right = 3
+corner_radius_bottom_left = 3
 
 [node name="Opener" type="Node3D"]
 script = ExtResource("1_opener")
 [node name="SunLamp" type="DirectionalLight3D" parent="."]
-rotation_degrees = Vector3(-48, 32, 0)
+rotation_degrees = Vector3(-52, 28, 0)
+light_color = Color(1, 0.95, 0.86, 1)
+light_energy = 1.2
+shadow_enabled = true
+directional_shadow_max_distance = 40.0
 [node name="SkyFill" type="WorldEnvironment" parent="."]
 environment = SubResource("R1")
 [node name="RigEye" type="Camera3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 8, 6)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 9.2, 8.6)
 current = true
+fov = 60.0
+[node name="Hand" type="Node3D" parent="RigEye"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.44, -1.2)
+script = ExtResource("2_hand")
+[node name="Grass" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+mesh = SubResource("R7")
+surface_material_override/0 = SubResource("M6")
+[node name="BoardRim" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.3, 0)
+mesh = SubResource("R2")
+surface_material_override/0 = SubResource("M3")
+[node name="Board" type="Node3D" parent="."]
+script = ExtResource("3_board")
 [node name="OwnHalf" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 2)
-[node name="OwnHalfMesh" type="MeshInstance3D" parent="OwnHalf"]
-mesh = SubResource("R2")
 [node name="OwnHalfHit" type="CollisionShape3D" parent="OwnHalf"]
 shape = SubResource("R3")
-[node name="Tower" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, -4)
-mesh = SubResource("R4")
+[node name="Tower" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -4.4)
+[node name="Pillar" parent="Tower" instance=ExtResource("4_pillar")]
+transform = Transform3D(0.9, 0, 0, 0, 0.9, 0, 0, 0, 0.9, 0, 0, 0)
+[node name="Banner" parent="Tower/Pillar" instance=ExtResource("5_banner")]
+transform = Transform3D(0.6, 0, 0, 0, 0.6, 0, 0, 0, 0.6, 0, 0.9, 0.62)
+[node name="Flag" parent="Tower/Pillar" instance=ExtResource("6_flag")]
+transform = Transform3D(1.4, 0, 0, 0, 1.4, 0, 0, 0, 1.4, 0, 4, 0)
+[node name="Rubble" parent="Tower" instance=ExtResource("7_rubble")]
+transform = Transform3D(0.35, 0, 0, 0, 0.35, 0, 0, 0, 0.35, 0, 0, 0.2)
+visible = false
+[node name="PointsTag" type="Label3D" parent="Tower"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.7, 2.9, 0.4)
+billboard = 1
+no_depth_test = true
+texture_filter = 0
+modulate = Color(1, 0.55, 0.5, 1)
+outline_modulate = Color(0.137, 0.11, 0.216, 1)
+text = "20"
+font = ExtResource("8_font")
+font_size = 72
+outline_size = 18
+pixel_size = 0.008
 [node name="MidLine" type="MeshInstance3D" parent="."]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 0)
 mesh = SubResource("R5")
+surface_material_override/0 = SubResource("M4")
+[node name="DeployMark" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.1, 2)
+mesh = SubResource("R6")
+surface_material_override/0 = SubResource("M5")
+[node name="Sounds" type="Node" parent="."]
+[node name="Confirm" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("9_ok")
+volume_db = -14.0
+[node name="Error" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("10_no")
+volume_db = -14.0
+[node name="Fireball" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("11_fire")
+volume_db = -10.0
+[node name="Impact" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("12_hit")
+volume_db = -10.0
+[node name="Collapse" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("13_fall")
+volume_db = -8.0
+[node name="Music" type="AudioStreamPlayer" parent="Sounds"]
+stream = ExtResource("14_music")
+volume_db = -22.0
+autoplay = true
+[node name="Hud" type="CanvasLayer" parent="."]
+[node name="Plate" type="Panel" parent="Hud"]
+offset_left = 0.0
+offset_top = 14.0
+offset_right = 560.0
+offset_bottom = 150.0
+theme_override_styles/panel = SubResource("B1")
+[node name="Stats" type="Label" parent="Hud"]
+offset_left = 24.0
+offset_top = 18.0
+offset_right = 556.0
+offset_bottom = 50.0
+label_settings = SubResource("L1")
+text = "Elixir 4.0 / 10      Tower 20 / 20"
+[node name="ElixirMeter" type="ProgressBar" parent="Hud"]
+offset_left = 24.0
+offset_top = 56.0
+offset_right = 300.0
+offset_bottom = 74.0
+theme_override_styles/background = SubResource("B2")
+theme_override_styles/fill = SubResource("B3")
+max_value = 10.0
+value = 4.0
+show_percentage = false
+[node name="TowerMeter" type="ProgressBar" parent="Hud"]
+offset_left = 316.0
+offset_top = 56.0
+offset_right = 540.0
+offset_bottom = 74.0
+theme_override_styles/background = SubResource("B2")
+theme_override_styles/fill = SubResource("B4")
+max_value = 20.0
+value = 20.0
+show_percentage = false
+[node name="Status" type="Label" parent="Hud"]
+offset_left = 24.0
+offset_top = 82.0
+offset_right = 1000.0
+offset_bottom = 114.0
+label_settings = SubResource("L1")
+text = "Move the yellow marker onto your blue half."
+[node name="Keys" type="Label" parent="Hud"]
+offset_left = 24.0
+offset_top = 118.0
+offset_right = 556.0
+offset_bottom = 140.0
+label_settings = SubResource("L2")
+text = "WASD marker   F / click deploy (3)   Space fireball (6)   Esc pause"
+[node name="Made" type="Label" parent="Hud"]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -220.0
+offset_top = -28.0
+offset_right = -12.0
+offset_bottom = -6.0
+label_settings = SubResource("L2")
+horizontal_alignment = 2
+text = "Made with Blazium"
+[node name="Veil" type="ColorRect" parent="Hud"]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+color = Color(0.137, 0.11, 0.216, 0.72)
+[node name="Paused" type="Label" parent="Hud/Veil"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+label_settings = SubResource("L3")
+horizontal_alignment = 1
+vertical_alignment = 1
+text = "Paused
+Esc to resume"

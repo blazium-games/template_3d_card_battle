@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://cegyneh787tqk"
+path="res://.godot/imported/card_fireball.png-3eb467a199fb1b316a63dd135f54a860.image"
+
+[deps]
+
+source_file="res://assets/quaternius_card_kit_fantasy/card_fireball.png"
+dest_files=["res://.godot/imported/card_fireball.png-3eb467a199fb1b316a63dd135f54a860.image"]
+
+[params]
+

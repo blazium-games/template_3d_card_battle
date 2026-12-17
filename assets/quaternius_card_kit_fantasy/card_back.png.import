@@ -1,0 +1,14 @@
+[remap]
+
+importer="image"
+type="Image"
+uid="uid://bspqhgbxfblty"
+path="res://.godot/imported/card_back.png-0004dbfb7679a48f77c63761c8ffa968.image"
+
+[deps]
+
+source_file="res://assets/quaternius_card_kit_fantasy/card_back.png"
+dest_files=["res://.godot/imported/card_back.png-0004dbfb7679a48f77c63761c8ffa968.image"]
+
+[params]
+
