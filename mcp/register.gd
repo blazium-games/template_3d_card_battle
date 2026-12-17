@@ -100,4 +100,4 @@ func _exercise(args: Dictionary) -> Dictionary:
 	return {"ok": true, "result": rules.callv(action, call_args)}
 
 func _brief(_args: Dictionary) -> String:
-	return "Card Battle. Elixir regenerates. Primary deploys on your half and strikes the tower. Leap tries the far half and is rejected. Edit scripts/rules.gd for the rules, scenes/opener.tscn for the layout, and scripts/presenter.gd for input. Editor MCP is http://127.0.0.1:6506/mcp. Game MCP is http://127.0.0.1:6507/mcp. Tools: read_cards, reset_cards, set_halt, exercise_cards."
+	return "Card Battle. Elixir regenerates. Primary deploys on the marker and strikes the tower, but only on your half. Leap plays the costly card for 6 elixir. Edit scripts/rules.gd for the rules, scenes/opener.tscn for the layout, and scripts/presenter.gd for input. Editor MCP is http://127.0.0.1:6506/mcp. Game MCP is http://127.0.0.1:6507/mcp. Tools: read_cards, reset_cards, set_halt, exercise_cards."

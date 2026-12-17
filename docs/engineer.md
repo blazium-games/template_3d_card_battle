@@ -1,6 +1,6 @@
 # Card Battle
 
-Elixir regenerates. Primary deploys on your half and strikes the tower. Leap tries the far half and is rejected.
+Elixir regenerates. Primary deploys on the marker and strikes the tower, but only on your half. Leap plays the costly card for 6 elixir.
 
 This is a starter, not a full game. The opener stays the main scene. The follow-on scene is scenes/result.tscn. Advance only when the new rule allows it.
 
@@ -10,6 +10,10 @@ This is a starter, not a full game. The opener stays the main scene. The follow-
 - scenes/result.tscn is the follow-on scene.
 - scripts/rules.gd holds the loop and the reject. Autowork tests this file. It does not need a window.
 - scripts/presenter.gd reads input and calls the rules. It looks up nodes in the scene.
+- scripts/hand_view.gd draws the 3D hand of cards under RigEye/Hand. scripts/knight_art.gd builds the animated Knight. scripts/strike_fx.gd makes sparks and the fireball. scripts/board_art.gd lays the board tiles and flags. None of them change the rules.
+- scripts/result_view.gd sends primary on the result scene back to the opener.
+- assets/ holds the CC0 art, sound, and font. assets/CREDITS.md lists them. The card PNGs are imported as Image resources and become textures at runtime (see docs/review.md).
+- tools/capture/ holds a scripted demo that drives real input and prints CHECK lines.
 - autoload/boot_guard.gd checks the input map, clamps volume to 0..1, and pauses on halt.
 - autoload/launch_events.gd sends session_start, boot_ok, first_input, session_end, and quit only after app_id and build_id are both set.
 - mcp/register.gd registers the game MCP tools.
